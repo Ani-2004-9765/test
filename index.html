@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Small Runnable Example</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Arial; padding: 24px; max-width: 700px; margin: auto; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    button { padding: 8px 12px; border-radius: 6px; border: 1px solid #bbb; cursor: pointer; background: white; }
+    .count { font-weight: 700; font-size: 1.6rem; margin: 8px 0; display:inline-block; min-width: 60px; text-align:center; }
+    input[type="text"] { padding: 8px; border-radius:6px; border:1px solid #ccc; width: calc(100% - 18px); }
+    ul { margin-top: 12px; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Mini Demo: Counter & Shopping List</h1>
+
+  <div class="card" id="counterCard" aria-live="polite">
+    <div>
+      <strong>Counter</strong>
+      <span class="count" id="count">0</span>
+    </div>
+    <div style="margin-top:10px;">
+      <button id="decrement">-</button>
+      <button id="increment">+</button>
+      <button id="reset">Reset</button>
+    </div>
+  </div>
+
+  <div style="height:16px;"></div>
+
+  <div class="card" id="shopCard">
+    <strong>Add item to list</strong>
+    <div style="margin-top:8px;">
+      <input id="itemInput" type="text" placeholder="Type item name and press Add" />
+    </div>
+    <div style="margin-top:10px;">
+      <button id="addItem">Add</button>
+      <button id="clearList">Clear list</button>
+    </div>
+    <ul id="itemsList" aria-live="polite"></ul>
+  </div>
+
+  <script>
+    // Counter logic
+    const countEl = document.getElementById('count');
+    let count = 0;
+    function renderCount() { countEl.textContent = count; }
+    document.getElementById('increment').addEventListener('click', () => { count++; renderCount(); });
+    document.getElementById('decrement').addEventListener('click', () => { if (count>0) count--; renderCount(); });
+    document.getElementById('reset').addEventListener('click', () => { count = 0; renderCount(); });
+
+    // Shopping list logic
+    const itemsList = document.getElementById('itemsList');
+    const input = document.getElementById('itemInput');
+    const addItemBtn = document.getElementById('addItem');
+    const clearBtn = document.getElementById('clearList');
+
+    function addItem(text) {
+      if (!text.trim()) return;
+      const li = document.createElement('li');
+      li.textContent = text;
+      // small remove button for each item
+      const rm = document.createElement('button');
+      rm.textContent = 'Remove';
+      rm.style.marginLeft = '8px';
+      rm.style.fontSize = '0.85rem';
+      rm.addEventListener('click', () => li.remove());
+      li.appendChild(rm);
+      itemsList.appendChild(li);
+      input.value = '';
+      input.focus();
+    }
+
+    addItemBtn.addEventListener('click', () => addItem(input.value));
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') addItem(input.value); });
+    clearBtn.addEventListener('click', () => { itemsList.innerHTML = ''; });
+
+    // initial render
+    renderCount();
+  </script>
+</body>
+</html>
